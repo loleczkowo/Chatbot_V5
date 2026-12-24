@@ -1,6 +1,6 @@
 # author.broadcaster does not work
 
-- STATUS: OPEN
+- STATUS: CLOSED
 - PRIORITY: 300
 - TAGS: critical, commands, IRC
 

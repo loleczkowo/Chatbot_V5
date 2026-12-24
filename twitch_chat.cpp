@@ -352,6 +352,8 @@ TwitchMessage TwitchChat::parse_message(const std::string& line) const
     message.message = msg_data_tmp_cut.substr(channel_data_end+2);
     const std::size_t author_data_split = author_data.find("!");
     message.author.login = author_data.substr(0, author_data_split);
+
+    message.author.broadcaster = message.room_id.empty() ? false : message.room_id == message.author.user_id;
     return message;
 }
 
