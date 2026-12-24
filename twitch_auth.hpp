@@ -81,7 +81,7 @@ public:
     TwitchAuthError validate_token();
     bool needs_refresh();
     void oauth_check();
-    void oauth_check(const std::string& user_id);
+    bool oauth_check(const std::string& user_id);
     void load_oauth();
     void save_oauth() const;
 

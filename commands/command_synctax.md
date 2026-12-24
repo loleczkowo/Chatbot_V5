@@ -61,8 +61,11 @@ Example:
 There are linked API's.
 **Twitch API**
 `twitch_api.set_category(string category_name)` - `""` if succeded, else `"Category id not found"`
-`twitch_api.set_title(string title)` - ""
+`twitch_api.set_title(string title)` - `""`
 `twitch_api.run_ads(int length)` - `bool` or `"run_ads; Expected \"length\" to be an int"`
+`twitch_api.timeout(string user_id, int duration, string reason)` - `""` or `"timeout; Expected \"duration\" to be an int"`
+#### API NOTES
+`twitch_api.timeout` will ban if `duration` is `0`, or unban/untimeout if `duration` is `1` and currently banned / timeouted. As per their documentation.
 
 ## LUA chat message info
 If you need the message after the command (For an example `hello world` from `!say hello world`) use `CUT_MSG`
