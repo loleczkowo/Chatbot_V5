@@ -145,7 +145,7 @@ bool TwitchApi::timeout(const std::string& room_id, const std::string& user_id, 
         "{\"data\":{"
             "\"user_id\":\""+user_id+"\","
             "\"duration\":"+std::to_string(seconds)+","
-            "\"reason\":\""+json_escape(reason)+"\""
+            "\"reason\":"+json_escape(reason)+
         "}}";
     Json::Value root;
     for (int i=0;i<4;i++) {
