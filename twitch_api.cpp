@@ -140,7 +140,7 @@ bool TwitchApi::run_ads(const std::string& room_id, unsigned int length, Channel
     if (status_code != 200) return false;
     return true;
 }
-void TwitchApi::timeout(const std::string& room_id, const std::string& user_id, uint32_t seconds, const std::string& reason) {
+bool TwitchApi::timeout(const std::string& room_id, const std::string& user_id, uint32_t seconds, const std::string& reason) {
     const std::string body = 
         "{\"data\":{"
             "\"user_id\":\""+user_id+"\","
@@ -154,13 +154,19 @@ void TwitchApi::timeout(const std::string& room_id, const std::string& user_id, 
         TokenSource source = NO_TOKEN;
         if      (i<2 && channel_token(token, auth_, {"moderator:manage:banned_users"}, bot_id_)) source = BOT_TOKEN;
         else if (channel_token(token, auth_, {"moderator:manage:banned_users"}, room_id))        source = CHANNEL_TOKEN;
-        else {std::cerr << "TwitchApi-timeout; no matching token (or perms) for " << room_id << "\n"; return;}
+        else {std::cerr << "TwitchApi-timeout; no matching token (or perms) for " << room_id << "\n"; return false;}
         root = raw_post("https://api.twitch.tv/helix/moderation/bans?broadcaster_id="+room_id+"&moderator_id="+(source==BOT_TOKEN?bot_id_:room_id), token, body, status_code);
         if (status_code == 401) {
             if (i==0 && source == BOT_TOKEN) if (!auth_.oauth_check(bot_id_)) i++;
             if (source == CHANNEL_TOKEN)          auth_.oauth_check(room_id);
-        } else {break;}
+        } else if (status_code == 200) {return true;}
+        else {
+            std::cout << "TwitchApi-timeout; Warning " << std::to_string(status_code) << "; ";
+            std::cout << root << std::endl;
+            break;
+        }
     }
+    return false;
 }
 void TwitchApi::eventsub_subscribe(
     const std::string& type, const std::string& version, const std::string& condition,
